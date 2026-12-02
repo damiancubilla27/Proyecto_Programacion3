@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= titulo %> | ElectroBit</title>
+    <link rel="icon" type="image/png" href="/assets/favicon.png">
+    <link rel="stylesheet" href="/admin.css">
+    <script>try { document.documentElement.dataset.tema = localStorage.getItem("electrobit_tema") === "oscuro" ? "oscuro" : "claro"; } catch (error) {}</script>
+</head>
+<body>
+    <header class="encabezado">
+        <a class="marca" href="/admin/dashboard">
+            <img src="/assets/logo.png" alt="ElectroBit" class="logo">
+            <span>Panel de administración</span>
+        </a>
+        <nav aria-label="Navegación del administrador">
+            <% if (usuario) { %>
+                <a href="/admin/dashboard">Productos</a>
+                <a href="/admin/ventas">Ventas</a>
+                <a href="/admin/productos/nuevo">Agregar producto</a>
+            <% } %>
+            <a href="/">Ir a la tienda</a>
+            <button type="button" id="boton-tema" class="boton-tema">Modo oscuro</button>
+            <% if (usuario) { %>
+                <a href="/admin/logout" class="salir">Cerrar sesión</a>
+            <% } %>
+        </nav>
+    </header>
+
+<!--
+Parte superior común de todas las pantallas del admin: abre <html>, <head> y <body>
+y dibuja el encabezado (logo, nombre de la app y barra de navegación).
+- Recibe "titulo" desde el controlador y "usuario" desde res.locals.
+- Si hay sesión muestra Productos, Ventas, Agregar producto y Cerrar sesión.
+- El script del <head> aplica el tema guardado antes de pintar; #boton-tema
+  (Modo oscuro / Modo claro) lo maneja admin-tema.js.
+-->

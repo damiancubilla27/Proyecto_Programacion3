@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ElectroBit</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="tema.css">
+    <script>document.documentElement.dataset.tema = localStorage.getItem("electrobit_tema") || "oscuro";</script>
+</head>
+<body>
+    <header class="encabezado">
+        <a class="marca" href="productos.html#inicio">
+            <img src="assets/logo.png" alt="ElectroBit" class="logo-imagen">
+        </a>
+        <nav aria-label="Navegación principal">
+            <a href="productos.html#inicio">Inicio</a>
+            <a href="productos.html#sistemas">Sistemas</a>
+            <a href="productos.html#componentes">Componentes</a>
+        </nav>
+        <button type="button" id="boton-tema" class="boton-tema">Modo claro</button>
+        <a class="carrito activo" href="carrito.html">🛒 Carrito <span id="contador-carrito">0</span></a>
+    </header>
+    <main>
+        <section class="catalogo">
+            <div class="titulo">
+                <h2>Tu carrito</h2>
+                <p>Revisá tus productos antes de finalizar la compra</p>
+            </div>
+
+            <div id="lista-carrito" class="lista-carrito"></div>
+
+            <div id="carrito-vacio" class="carrito-vacio" hidden>
+                <p>Tu carrito está vacío.</p>
+                <a class="boton-link" href="productos.html#sistemas">Ver productos</a>
+            </div>
+
+            <div id="resumen" class="resumen" hidden>
+                <div class="resumen-total">
+                    <span>Total</span>
+                    <strong id="total">$ 0</strong>
+                </div>
+                <div class="resumen-acciones">
+                    <a class="boton-link secundario" href="productos.html#sistemas">Seguir comprando</a>
+                    <button type="button" id="boton-ticket" class="boton-principal">Generar ticket de compra</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <dialog id="dialogo-compra" class="dialogo">
+        <h2>Confirmar compra</h2>
+        <p id="dialogo-mensaje"></p>
+        <p id="dialogo-error" class="dialogo-error" hidden></p>
+        <div class="dialogo-acciones">
+            <button type="button" id="cancelar-compra" class="boton-link secundario">Cancelar</button>
+            <button type="button" id="confirmar-compra" class="boton-principal">Confirmar y generar ticket</button>
+        </div>
+    </dialog>
+
+    <footer>
+        <a class="marca" href="productos.html#inicio">
+            <img src="assets/logo.png" alt="ElectroBit" class="logo-imagen">
+        </a>
+        <p>Proyecto realizado por Cubilla y Fernandez</p>
+    </footer>
+    <script src="js/api.js"></script>
+    <script src="js/productos.js"></script>
+    <script src="js/carrito.js"></script>
+    <script src="js/carrito-pagina.js"></script>
+    <script src="js/tema.js"></script>
+</body>
+</html>
+
+<!-- 
+1. <header> (Encabezado)
+   - Logo y navegación: Enlaces que redirigen a index.html (Inicio, Sistemas, Componentes).
+   - #contador-carrito: Muestra la cantidad total de productos. Es actualizado por JS.
+
+2. <main> > <section class="catalogo">
+   a) .titulo
+      - Texto fijo: Título "Tu carrito" y subtítulo informativo.
+
+   b) #lista-carrito
+      - Contenedor VACÍO en HTML. JavaScript lo llena dinámicamente con las 
+        tarjetas de los productos guardados en el carrito.
+
+   c) #carrito-vacio (oculto con `hidden`)
+      - Mensaje "Tu carrito está vacío" + botón para volver a la tienda.
+      - JS lo muestra SOLO si no hay productos.
+
+   d) #resumen (oculto con `hidden`)
+      - Bloque con el total a pagar (#total) y botones de acción.
+      - JS lo muestra SOLO si hay al menos un producto.
+      - #boton-ticket abre el <dialog> de confirmación; al confirmar se envía
+        la venta a POST /api/ventas y se pasa al ticket.
+
+3. <dialog id="dialogo-compra">
+   - Ventana modal con el total, un mensaje de error y los botones
+     Cancelar / Confirmar y generar ticket.
+
+4. Scripts (al final del body)
+   - js/api.js: conexión con el backend.
+   - js/productos.js: trae los productos desde la API.
+   - js/carrito.js: lógica global (agregar/quitar, localStorage, contador).
+   - js/carrito-pagina.js: lógica de ESTA página (lista, totales, compra).
+   - js/tema.js: tema claro/oscuro.
+
+-->

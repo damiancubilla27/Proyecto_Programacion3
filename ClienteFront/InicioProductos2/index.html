@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ElectroBit</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="bienvenida.css">
+</head>
+<body>
+  <main class="pantalla-bienvenida">
+    <section class="tarjeta">
+      <img class="logo" src="assets/logo.png" alt="ElectroBit - Tu tienda de electrónica">
+      <h1 class="bienvenida">¡Bienvenido a <span class="electro">Electro</span><span class="bit">Bit</span>!</h1>
+      <p class="instruccion">Para comenzar, deberás ingresar tu nombre</p>
+      <form id="formulario-nombre">
+        <input type="text" id="nombre" name="nombre"
+          placeholder="Nombre..." maxlength="50"
+          autocomplete="given-name" required>
+        <button type="submit">Ingresar</button>
+      </form>
+      <a class="enlace-admin" href="/admin/login">Ingresar como administrador</a>
+      <p class="pie">Proyecto realizado por Cubilla y Fernandez</p>
+    </section>
+  </main>
+  <script src="js/bienvenida.js"></script>
+</body>
+</html>
+
+<!--
+1. <main class="pantalla-bienvenida"> > <section class="tarjeta">
+   - Logo, título de bienvenida e instrucción: contenido fijo.
+   - #formulario-nombre: formulario con el input #nombre (obligatorio, máx. 50
+     caracteres) y el botón "Ingresar". Lo maneja js/bienvenida.js.
+   - .enlace-admin: enlace "Ingresar como administrador" que lleva a /admin/login
+     (pantalla de login del panel, que renderiza el servidor). Está oculto
+     (opacity 0) y aparece al pasar el mouse o al enfocarlo con el teclado.
+   - Pie con los nombres de los alumnos.
+
+2. Estilos
+   - bienvenida.css: estilos propios de esta pantalla (no usa styles.css).
+
+3. Scripts (al final del body)
+   - js/bienvenida.js: guarda el nombre en localStorage (clave "electrobit_nombre")
+     y redirige a productos.html.
+
+4. Navegación
+   - Es la puerta de entrada del sitio. Si alguien abre productos.html o
+     carrito.html sin nombre guardado, vuelve a esta pantalla.
+-->

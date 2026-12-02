@@ -1,0 +1,438 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #f3f0f8;
+    color: #241a2f;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.encabezado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    padding: 12px clamp(18px, 5vw, 72px);
+    background: #0d0814;
+    border-bottom: 3px solid #8b35ff;
+    color: #f7f5fc;
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-weight: 700;
+}
+
+.logo {
+    display: block;
+    width: 130px;
+    height: auto;
+}
+
+.encabezado nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+    font-size: 0.95rem;
+}
+
+.encabezado nav a {
+    color: #b7b4c6;
+}
+
+.encabezado nav a:hover {
+    color: #ff3e9d;
+}
+
+.encabezado nav .salir {
+    color: #ff3e9d;
+}
+
+.contenido {
+    flex: 1;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px clamp(16px, 4vw, 40px);
+}
+
+.barra-titulo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 1.8rem;
+}
+
+h2 {
+    margin: 28px 0 12px;
+    font-size: 1.25rem;
+    color: #5b2a86;
+}
+
+.boton {
+    display: inline-block;
+    padding: 10px 16px;
+    background: #8b35ff;
+    color: #fff;
+    border: 1px solid #8b35ff;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.boton:hover {
+    background: #7624e8;
+}
+
+.boton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.boton.secundario {
+    background: #fff;
+    color: #5b2a86;
+    border-color: #cdbbe3;
+}
+
+.boton.secundario:hover {
+    background: #ece2f8;
+}
+
+.boton.peligro {
+    background: #fff;
+    color: #c01a6d;
+    border-color: #c01a6d;
+}
+
+.boton.peligro:hover {
+    background: #c01a6d;
+    color: #fff;
+}
+
+.tabla-contenedor {
+    overflow-x: auto;
+    background: #fff;
+    border: 1px solid #ded6e9;
+    border-radius: 12px;
+}
+
+.tabla {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+}
+
+.tabla th {
+    padding: 12px 14px;
+    background: #ece2f8;
+    color: #5b2a86;
+    text-align: left;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.tabla td {
+    padding: 12px 14px;
+    border-top: 1px solid #ece6f3;
+    vertical-align: middle;
+}
+
+.miniatura {
+    display: block;
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    background: #f5f3fa;
+    border-radius: 8px;
+}
+
+.sin-imagen {
+    color: #8a8099;
+    font-size: 0.75rem;
+}
+
+.estado {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.estado.activo {
+    background: #d9f5e3;
+    color: #17653a;
+}
+
+.estado.inactivo {
+    background: #e9e5ef;
+    color: #5e5470;
+}
+
+.acciones {
+    white-space: nowrap;
+}
+
+.acciones .boton {
+    margin-right: 6px;
+}
+
+.error {
+    margin: 4px 0;
+    color: #c01a6d;
+    font-size: 0.88rem;
+}
+
+.error[hidden] {
+    display: none;
+}
+
+.ayuda {
+    margin: 6px 0 0;
+    color: #5e5470;
+    font-size: 0.85rem;
+}
+
+.contenido-login {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    padding: 32px 16px;
+}
+
+.tarjeta-login,
+.tarjeta-formulario {
+    width: 100%;
+    background: #fff;
+    border: 1px solid #ded6e9;
+    border-radius: 14px;
+    padding: 28px;
+}
+
+.tarjeta-login {
+    max-width: 420px;
+}
+
+.tarjeta-formulario {
+    max-width: 620px;
+    margin: 0 auto;
+}
+
+form {
+    display: grid;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+label {
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 11px 12px;
+    background: #fff;
+    color: #241a2f;
+    border: 1px solid #cdbbe3;
+    border-radius: 8px;
+    font: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid #8b35ff;
+    border-color: #8b35ff;
+}
+
+.dialogo {
+    max-width: 440px;
+    padding: 24px;
+    border: 1px solid #ded6e9;
+    border-radius: 14px;
+    background: #fff;
+    color: #241a2f;
+}
+
+.dialogo::backdrop {
+    background: rgba(13, 8, 20, 0.6);
+}
+
+.dialogo h2 {
+    margin: 0 0 10px;
+    color: #241a2f;
+}
+
+.dialogo-acciones {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+footer {
+    padding: 22px clamp(18px, 5vw, 72px);
+    background: #0d0814;
+    color: #b7b4c6;
+    font-size: 0.82rem;
+}
+
+footer p {
+    margin: 0;
+}
+
+.boton-tema {
+    padding: 6px 12px;
+    background: transparent;
+    color: #b7b4c6;
+    border: 1px solid #4a3a63;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.boton-tema:hover {
+    color: #ff3e9d;
+    border-color: #ff3e9d;
+}
+
+:root[data-tema="oscuro"] body {
+    background: #17121f;
+    color: #f1ecf8;
+}
+
+:root[data-tema="oscuro"] h2 {
+    color: #c9a6f2;
+}
+
+:root[data-tema="oscuro"] .boton.secundario {
+    background: #2a2236;
+    color: #d9c3f3;
+    border-color: #4a3a63;
+}
+
+:root[data-tema="oscuro"] .boton.secundario:hover {
+    background: #3a2e4d;
+}
+
+:root[data-tema="oscuro"] .boton.peligro {
+    background: transparent;
+    color: #ff6fb0;
+    border-color: #ff6fb0;
+}
+
+:root[data-tema="oscuro"] .boton.peligro:hover {
+    background: #c01a6d;
+    color: #fff;
+}
+
+:root[data-tema="oscuro"] .tabla-contenedor,
+:root[data-tema="oscuro"] .tarjeta-login,
+:root[data-tema="oscuro"] .tarjeta-formulario,
+:root[data-tema="oscuro"] .dialogo {
+    background: #211a2c;
+    border-color: #3a2e4d;
+}
+
+:root[data-tema="oscuro"] .dialogo,
+:root[data-tema="oscuro"] .dialogo h2 {
+    color: #f1ecf8;
+}
+
+:root[data-tema="oscuro"] .tabla th {
+    background: #2c2240;
+    color: #c9a6f2;
+}
+
+:root[data-tema="oscuro"] .tabla td {
+    border-top-color: #3a2e4d;
+}
+
+:root[data-tema="oscuro"] .miniatura {
+    background: #2c2240;
+}
+
+:root[data-tema="oscuro"] .sin-imagen,
+:root[data-tema="oscuro"] .ayuda {
+    color: #b7aec7;
+}
+
+:root[data-tema="oscuro"] .estado.activo {
+    background: #17402a;
+    color: #8fe0b0;
+}
+
+:root[data-tema="oscuro"] .estado.inactivo {
+    background: #35304a;
+    color: #c4bcd6;
+}
+
+:root[data-tema="oscuro"] .error {
+    color: #ff6fb0;
+}
+
+:root[data-tema="oscuro"] input,
+:root[data-tema="oscuro"] select,
+:root[data-tema="oscuro"] textarea {
+    background: #17121f;
+    color: #f1ecf8;
+    border-color: #4a3a63;
+}
+
+@media (max-width: 600px) {
+    .tarjeta-login,
+    .tarjeta-formulario {
+        padding: 20px;
+    }
+
+    .dialogo-acciones > * {
+        flex: 1;
+        text-align: center;
+    }
+}
+
+/*
+Estilos del panel de administración (vistas EJS). Distintos a los del cliente:
+fondo claro, encabezado y pie oscuros y tablas.
+1. Base: reset, fuente y colores generales.
+2. Encabezado y navegación (.encabezado, .marca, .logo, nav) y pie (footer).
+3. Contenido: .contenido, .barra-titulo y títulos.
+4. Botones: .boton con variantes .secundario y .peligro.
+5. Tabla del dashboard: .tabla, .miniatura, .estado (.activo / .inactivo) y .acciones.
+6. Formularios y login: .tarjeta-login, .tarjeta-formulario, inputs, .error y .ayuda.
+7. Modal: .dialogo y .dialogo-acciones.
+8. Modo oscuro: .boton-tema (botón del encabezado) y las reglas
+   :root[data-tema="oscuro"] que cambian los colores claros (fondo, tablas,
+   tarjetas, inputs, botones, estados). Lo activa admin-tema.js.
+9. Responsive: @media (max-width: 600px).
+*/

@@ -1,0 +1,72 @@
+<% const precio = valor => "$ " + Number(valor).toLocaleString("es-AR"); %>
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Ticket <%= venta.id %> | ElectroBit</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #241a2f; }
+        .ticket { padding: 8px 12px; }
+        .cabecera { text-align: center; padding-bottom: 14px; border-bottom: 3px solid #8b35ff; }
+        .cabecera h1 { margin: 0; font-size: 28px; color: #8b35ff; }
+        .cabecera p { margin: 4px 0 0; color: #5e5470; }
+        .datos { margin: 18px 0; line-height: 1.7; }
+        table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        th { padding: 8px; background: #ece2f8; color: #5b2a86; text-align: left; }
+        td { padding: 8px; border-bottom: 1px solid #ece6f3; }
+        .derecha { text-align: right; }
+        .total { margin-top: 16px; text-align: right; font-size: 20px; font-weight: 700; }
+        .pie { margin-top: 28px; text-align: center; font-size: 12px; color: #5e5470; }
+    </style>
+</head>
+<body>
+    <main class="ticket">
+        <header class="cabecera">
+            <h1>ElectroBit</h1>
+            <p>Comprobante de compra</p>
+        </header>
+
+        <section class="datos">
+            <div><strong>Ticket Nº:</strong> <%= venta.id %></div>
+            <div><strong>Cliente:</strong> <%= venta.cliente_nombre %></div>
+            <div><strong>Fecha:</strong> <%= new Date(venta.fecha).toLocaleDateString("es-AR") %></div>
+        </section>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Cant.</th>
+                    <th>Producto</th>
+                    <th class="derecha">Precio</th>
+                    <th class="derecha">Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% venta.productos.forEach(p => { %>
+                    <tr>
+                        <td><%= p.venta_producto.cantidad %></td>
+                        <td><%= p.nombre %></td>
+                        <td class="derecha"><%= precio(p.venta_producto.precio_unitario) %></td>
+                        <td class="derecha"><%= precio(p.venta_producto.precio_unitario * p.venta_producto.cantidad) %></td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+
+        <p class="total">Total: <%= precio(venta.total) %></p>
+
+        <p class="pie">¡Gracias por tu compra! · Proyecto realizado por Cubilla y Fernandez</p>
+    </main>
+</body>
+</html>
+
+<!--
+Plantilla EJS del ticket que se convierte en PDF (la usa descargarTicket de ventaController).
+1. Recibe "venta": la venta con sus productos; cada producto trae venta_producto con
+   cantidad y precio_unitario (el precio al momento de la compra).
+2. Muestra empresa, número de ticket, nombre del cliente y fecha, la tabla de productos
+   con subtotales y el total.
+3. Tiene sus estilos dentro del propio archivo (<style>) porque Puppeteer arma el PDF
+   a partir de este HTML solo, sin acceso a los css del proyecto.
+-->

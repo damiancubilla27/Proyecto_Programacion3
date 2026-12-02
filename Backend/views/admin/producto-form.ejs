@@ -1,0 +1,54 @@
+<%- include("../partials/encabezado") %>
+    <main class="contenido">
+        <section class="tarjeta-formulario">
+            <h1><%= titulo %></h1>
+            <form id="formulario-producto" data-id="<%= producto ? producto.id : "" %>" enctype="multipart/form-data">
+                <label for="nombre">Nombre</label>
+                <input type="text" id="nombre" name="nombre" maxlength="120" value="<%= producto ? producto.nombre : "" %>" required>
+
+                <label for="descripcion">Descripción</label>
+                <textarea id="descripcion" name="descripcion" rows="3"><%= producto ? producto.descripcion : "" %></textarea>
+
+                <label for="precio">Precio ($)</label>
+                <input type="number" id="precio" name="precio" min="0.01" step="0.01" value="<%= producto ? producto.precio : "" %>" required>
+
+                <label for="categoria">Categoría</label>
+                <select id="categoria" name="categoria" required>
+                    <option value="sistemas" <%= producto && producto.categoria === "sistemas" ? "selected" : "" %>>Sistemas</option>
+                    <option value="componentes" <%= producto && producto.categoria === "componentes" ? "selected" : "" %>>Componentes</option>
+                </select>
+
+                <label for="imagen">Imagen (JPG, PNG o WEBP, máx. 2 MB)</label>
+                <% if (producto && producto.imagen) { %>
+                    <img src="<%= producto.imagen %>" alt="<%= producto.nombre %>" class="miniatura">
+                    <p class="ayuda">Si no elegís otra imagen, se conserva la actual.</p>
+                <% } %>
+                <input type="file" id="imagen" name="imagen" accept="image/png,image/jpeg,image/webp">
+
+                <p id="error-producto" class="error" hidden></p>
+
+                <div class="dialogo-acciones">
+                    <a href="/admin/dashboard" class="boton secundario">Cancelar</a>
+                    <button type="submit" class="boton"><%= producto ? "Guardar cambios" : "Agregar" %></button>
+                </div>
+            </form>
+        </section>
+    </main>
+<%- include("../partials/pie") %>
+    <script src="/admin-producto.js"></script>
+</body>
+</html>
+
+<!--
+1. Encabezado y pie: partials comunes.
+
+2. #formulario-producto
+   - Se reutiliza para ALTA (producto = null, campos vacíos) y MODIFICACIÓN
+     (producto con datos: se completan los campos y se muestra la imagen actual).
+   - data-id: vacío en el alta; con el id del producto en la modificación.
+   - Campos: nombre, descripcion, precio, categoria e imagen (los nombres coinciden con
+     lo que espera la API y multer: "imagen").
+   - #error-producto (oculto): JS muestra acá los errores de validación de la API.
+
+3. Script: admin-producto.js (envía el formulario a la API con fetch + FormData).
+-->

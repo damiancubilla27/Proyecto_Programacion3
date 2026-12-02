@@ -1,0 +1,128 @@
+@media screen {
+    :root[data-tema="claro"] body {
+        background: #f3f0f8;
+        color: #241a2f;
+    }
+
+    :root[data-tema="claro"] .encabezado,
+    :root[data-tema="claro"] footer {
+        background: #160f1f;
+        border-color: #372b47;
+        color: #b7b4c6;
+    }
+
+    :root[data-tema="claro"] .titulo p,
+    :root[data-tema="claro"] .detalle > p,
+    :root[data-tema="claro"] dt,
+    :root[data-tema="claro"] .item-info p,
+    :root[data-tema="claro"] .paginacion span,
+    :root[data-tema="claro"] .productos > p {
+        color: #5e5470;
+    }
+
+    :root[data-tema="claro"] .producto,
+    :root[data-tema="claro"] .item-carrito,
+    :root[data-tema="claro"] .resumen,
+    :root[data-tema="claro"] .ticket {
+        background: #fff;
+        border-color: #ded6e9;
+    }
+
+    :root[data-tema="claro"] .producto:hover {
+        border-color: #b78cd6;
+    }
+
+    :root[data-tema="claro"] .detalle label {
+        color: #c01a6d;
+    }
+
+    :root[data-tema="claro"] dl div,
+    :root[data-tema="claro"] .precio,
+    :root[data-tema="claro"] .resumen-total,
+    :root[data-tema="claro"] .ticket-header,
+    :root[data-tema="claro"] .ticket-total,
+    :root[data-tema="claro"] .tabla-ticket th,
+    :root[data-tema="claro"] .tabla-ticket td {
+        border-color: #e7e1ef;
+    }
+
+    :root[data-tema="claro"] .precio button,
+    :root[data-tema="claro"] .paginacion button,
+    :root[data-tema="claro"] .cantidad button,
+    :root[data-tema="claro"] .btn-salir {
+        background: #ece2f8;
+        color: #5b2a86;
+    }
+
+    :root[data-tema="claro"] .precio button:hover,
+    :root[data-tema="claro"] .paginacion button:hover:not(:disabled),
+    :root[data-tema="claro"] .cantidad button:hover,
+    :root[data-tema="claro"] .btn-salir:hover {
+        background: #8b35ff;
+        color: #fff;
+    }
+
+    :root[data-tema="claro"] .quitar {
+        color: #c01a6d;
+        border-color: #c01a6d;
+    }
+
+    :root[data-tema="claro"] .quitar:hover {
+        background: #c01a6d;
+        color: #fff;
+    }
+
+    :root[data-tema="claro"] .carrito-vacio {
+        color: #5e5470;
+        border-color: #c9bfd8;
+    }
+
+    :root[data-tema="claro"] .item-imagen,
+    :root[data-tema="claro"] .imagen {
+        background: #f7f5fa;
+    }
+
+    :root[data-tema="claro"] .sin-imagen {
+        color: #8a7d99;
+    }
+
+    :root[data-tema="claro"] .fallo-carga,
+    :root[data-tema="claro"] .dialogo-error {
+        color: #c01a6d !important;
+    }
+
+    :root[data-tema="claro"] .boton-link.secundario:hover {
+        background: #ece2f8;
+    }
+
+    :root[data-tema="claro"] .dialogo {
+        background: #fff;
+        color: #241a2f;
+        border-color: #8b35ff;
+    }
+
+    :root[data-tema="claro"] .dialogo p {
+        color: #5e5470;
+    }
+
+    :root[data-tema="claro"] .ticket-subtitulo,
+    :root[data-tema="claro"] .ticket-datos,
+    :root[data-tema="claro"] .tabla-ticket th {
+        color: #5e5470;
+    }
+
+    :root[data-tema="claro"] .ticket-datos strong {
+        color: #241a2f;
+    }
+
+    :root[data-tema="claro"] .carrito span {
+        color: #f7f5fc;
+    }
+}
+
+/*
+Tema claro.
+- Se activa con data-tema="claro" en <html> (lo maneja js/tema.js).
+- El encabezado y el pie quedan oscuros a propósito: el logo tiene fondo negro.
+- Las reglas van dentro de @media screen para no afectar la impresión del ticket.
+*/

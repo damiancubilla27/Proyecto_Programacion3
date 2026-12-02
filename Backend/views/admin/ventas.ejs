@@ -1,0 +1,59 @@
+<%- include("../partials/encabezado") %>
+    <% const dinero = valor => "$ " + Number(valor).toLocaleString("es-AR"); %>
+    <% const totalGeneral = ventas.reduce((suma, v) => suma + Number(v.total), 0); %>
+    <main class="contenido">
+        <div class="barra-titulo">
+            <h1>Ventas</h1>
+            <span class="ayuda"><%= ventas.length %> compras · Total vendido: <%= dinero(totalGeneral) %></span>
+        </div>
+
+        <div class="tabla-contenedor">
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th>N° venta</th>
+                        <th>Fecha</th>
+                        <th>Cliente</th>
+                        <th>Productos comprados</th>
+                        <th>Unidades</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if (ventas.length === 0) { %>
+                        <tr><td colspan="6">Todavía no hay compras registradas.</td></tr>
+                    <% } %>
+                    <% ventas.forEach(v => { %>
+                        <tr>
+                            <td><%= v.id %></td>
+                            <td><%= new Date(v.fecha).toLocaleString("es-AR") %></td>
+                            <td><%= v.cliente_nombre %></td>
+                            <td>
+                                <% v.productos.forEach(p => { %>
+                                    <div><%= p.venta_producto.cantidad %> × <%= p.nombre %> (<%= dinero(p.venta_producto.precio_unitario) %> c/u) = <%= dinero(p.venta_producto.precio_unitario * p.venta_producto.cantidad) %></div>
+                                <% }) %>
+                            </td>
+                            <td><%= v.productos.reduce((suma, p) => suma + p.venta_producto.cantidad, 0) %></td>
+                            <td><%= dinero(v.total) %></td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+    </main>
+<%- include("../partials/pie") %>
+</body>
+</html>
+
+<!--
+Pantalla "Ventas" del administrador (vista EJS, la renderiza adminController.ventas).
+- Recibe "ventas": cada venta con sus productos; de la tabla intermedia salen
+  venta_producto.cantidad y venta_producto.precio_unitario.
+- Muestra una fila por compra: n° de venta, fecha, cliente, TODOS los productos
+  comprados (uno por línea: cantidad × nombre, precio unitario y subtotal),
+  total de unidades y total de la venta.
+- Arriba muestra la cantidad de compras y el total vendido (suma de v.total).
+- Usa los estilos de tabla ya existentes (.tabla-contenedor y .tabla de admin.css);
+  la tabla se desplaza en horizontal si no entra en pantalla.
+- Es de solo lectura: no tiene js propio.
+-->

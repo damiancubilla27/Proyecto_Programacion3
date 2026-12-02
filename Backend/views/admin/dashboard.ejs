@@ -1,0 +1,92 @@
+<%- include("../partials/encabezado") %>
+    <main class="contenido">
+        <div class="barra-titulo">
+            <h1>Productos</h1>
+            <a href="/admin/productos/nuevo" class="boton">＋ Agregar producto</a>
+        </div>
+
+        <% ["sistemas", "componentes"].forEach(categoria => { %>
+            <% const lista = productos.filter(p => p.categoria === categoria); %>
+            <section>
+                <h2><%= categoria === "sistemas" ? "Sistemas" : "Componentes" %></h2>
+                <div class="tabla-contenedor">
+                    <table class="tabla">
+                        <thead>
+                            <tr>
+                                <th>Imagen</th>
+                                <th>Nombre</th>
+                                <th>Precio</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% if (lista.length === 0) { %>
+                                <tr><td colspan="5">No hay productos en esta categoría.</td></tr>
+                            <% } %>
+                            <% lista.forEach(p => { %>
+                                <tr>
+                                    <td>
+                                        <% if (p.imagen) { %>
+                                            <img src="<%= p.imagen %>" alt="<%= p.nombre %>" class="miniatura">
+                                        <% } else { %>
+                                            <span class="sin-imagen">Sin imagen</span>
+                                        <% } %>
+                                    </td>
+                                    <td><%= p.nombre %></td>
+                                    <td>$ <%= Number(p.precio).toLocaleString("es-AR") %></td>
+                                    <td>
+                                        <span class="estado <%= p.activo ? "activo" : "inactivo" %>">
+                                            <%= p.activo ? "Activo" : "Inactivo" %>
+                                        </span>
+                                    </td>
+                                    <td class="acciones">
+                                        <a href="/admin/productos/<%= p.id %>/editar" class="boton secundario">Editar</a>
+                                        <% if (p.activo) { %>
+                                            <button type="button" class="boton peligro" data-accion="desactivar" data-id="<%= p.id %>" data-nombre="<%= p.nombre %>">Eliminar</button>
+                                        <% } else { %>
+                                            <button type="button" class="boton" data-accion="activar" data-id="<%= p.id %>" data-nombre="<%= p.nombre %>">Activar</button>
+                                        <% } %>
+                                    </td>
+                                </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        <% }) %>
+    </main>
+
+    <dialog id="dialogo-estado" class="dialogo">
+        <h2>Confirmar acción</h2>
+        <p id="dialogo-mensaje"></p>
+        <p id="dialogo-error" class="error" hidden></p>
+        <div class="dialogo-acciones">
+            <button type="button" id="cancelar-estado" class="boton secundario">Cancelar</button>
+            <button type="button" id="confirmar-estado" class="boton">Confirmar</button>
+        </div>
+    </dialog>
+<%- include("../partials/pie") %>
+    <script src="/js/api.js"></script>
+    <script src="/admin-dashboard.js"></script>
+</body>
+</html>
+
+<!--
+1. Encabezado y pie: partials comunes.
+
+2. <main class="contenido">
+   - Botón "Agregar producto" (lleva al formulario vacío).
+   - Una tabla por categoría (Sistemas y Componentes) armada EN EL SERVIDOR con los
+     productos que manda el controlador (activos e inactivos).
+   - Cada fila: imagen, nombre, precio, estado y acciones.
+     · Editar: enlace al formulario con los datos del producto.
+     · Eliminar (si está activo) / Activar (si está inactivo): botones con data-accion,
+       data-id y data-nombre. Abren el modal de confirmación.
+   - Eliminar es una baja lógica: el producto pasa a "Inactivo" y deja de verse en la tienda.
+
+3. #dialogo-estado
+   - Modal (<dialog>) que pregunta si está seguro. Lo maneja admin-dashboard.js.
+
+4. Scripts: js/api.js (pedirApi) y admin-dashboard.js.
+-->
